@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoenixRisingAI Shop - Unleash Your Shopping Potential</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)'], ['$$', '$$'], ['\\[', '\\]']],
+                displayMath: []
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #ff6b00;
+            --primary-gold: #ffa500;
+            --dark-bg: #0a0a0a;
+            --dark-secondary: #1a1a1a;
+            --dark-tertiary: #2a2a2a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --border-color: #333333;
+            --success-green: #4caf50;
+            --danger-red: #f44336;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        .header-top {
+            background-color: var(--dark-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 8px 20px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-top a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+
+        .header-top a:hover {
+            color: var(--primary-orange);
+        }
+
+        .header-main {
+            background-color: var(--dark-bg);
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(255, 107, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-orange);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 14px rgba(255, 107, 0, 0.5);
+            flex-shrink: 0;
+        }
+
+        .logo-icon svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+            flex: 1;
+        }
+
+        .main-nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .main-nav a:hover {
+            color: var(--primary-orange);
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-orange);
+            transition: width 0.3s;
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        .search-container {
+            flex: 2;
+            display: flex;
+            max-width: 600px;
+        }
+
+        .search-select {
+            padding: 12px 15px;
+            background-color: var(--dark-tertiary);
+            border: 1px solid var(--border-color);
+            border-right: none;
+            color: var(--text-primary);
+            border-radius: 25px 0 0 25px;
+            cursor: pointer;
+            min-width: 120px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            background-color: var(--dark-tertiary);
+            border: 1px solid var(--border-color);
+            border-left: none;
+            border-right: none;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-input:focus {
+            background-color: var(--dark-secondary);
+        }
+
+        .search-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            border: none;
+            border-radius: 0 25px 25px 0;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.5);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .user-action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .user-action-item:hover {
+            color: var(--primary-orange);
+            transform: translateY(-2px);
+        }
+
+        .action-icon {
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+
+        .action-text {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-red);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* Secondary Navigation */
+        .secondary-nav {
+            background-color: var(--dark-secondary);
+            padding: 10px 40px;
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .secondary-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        .secondary-nav a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a00 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 420px;
+            height: 420px;
+            transform: translate(-50%, -50%);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6b00'/%3E%3Cstop offset='1' stop-color='%23ffa500'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)'%3E%3Cpath d='M50 8c-3 7-7 11-12 14 6 1 10 4 12 9 2-5 6-8 12-9-5-3-9-7-12-14z'/%3E%3Cpath d='M50 34c-5 9-13 13-25 14 9 6 13 14 12 26 6-9 13-13 13-13s7 4 13 13c1-12 3-20 12-26-12-1-20-5-25-14-2 4-5 7-6 10-1-3-4-6-6-10z'/%3E%3Cpath d='M50 40c-3 8-3 16 0 24 4 9 4 18 0 28 4-4 7-10 8-18 3 6 3 12 1 18 6-8 8-18 4-30-3-9-9-14-13-22z'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.28;
+            filter: drop-shadow(0 0 30px rgba(255, 107, 0, 0.5));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 107, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            color: var(--text-secondary);
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 0, 0.6);
+        }
+
+        .btn-secondary {
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid var(--primary-orange);
+            border-radius: 30px;
+            color: var(--primary-orange);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 107, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .trust-badge-icon {
+            color: var(--success-green);
+            font-size: 18px;
+        }
+
+        /* Daily Deals Section */
+        .deals-section {
+            padding: 60px 40px;
+            background-color: var(--dark-bg);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .countdown-timer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--dark-secondary);
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: 1px solid var(--primary-orange);
+        }
+
+        .countdown-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .countdown-time {
+            display: flex;
+            gap: 8px;
+            font-family: monospace;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-orange);
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .deal-card {
+            background: var(--dark-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+        }
+
+        .deal-image-container {
+            position: relative;
+            height: 220px;
+            background: var(--dark-tertiary);
+            overflow: hidden;
+        }
+
+        .deal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .deal-card:hover .deal-image {
+            transform: scale(1.1);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--danger-red);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .flash-sale-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 11px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .watch-button {
+            position: absolute;
+            top: 15px;
+            right: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .watch-button:hover {
+            background: var(--primary-orange);
+            transform: scale(1.1);
+        }
+
+        .deal-info {
+            padding: 20px;
+        }
+
+        .deal-title {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .deal-pricing {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .sale-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-orange);
+        }
+
+        .seller-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .stars {
+            color: var(--primary-gold);
+        }
+
+        .deal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shipping-info {
+            font-size: 12px;
+            color: var(--success-green);
+        }
+
+        .add-to-cart-btn {
+            padding: 8px 18px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.4);
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 60px 40px;
+            background: var(--dark-secondary);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: var(--dark-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 0, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 107, 0, 0.2);
+        }
+
+        .category-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .category-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .category-count {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Product Listing Section */
+        .product-listing-section {
+            padding: 60px 40px;
+            background: var(--dark-bg);
+        }
+
+        .listing-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .filters-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .filter-panel {
+            background: var(--dark-secondary);
+            border-radius: 15px;
+            padding: 25px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .filter-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-orange);
+        }
+
+        .filter-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .price-range-slider {
+            width: 100%;
+            margin: 15px 0;
+            accent-color: var(--primary-orange);
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .price-input {
+            flex: 1;
+            padding: 8px 12px;
+            background: var(--dark-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 13px;
+        }
+
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .filter-tag {
+            background: var(--primary-orange);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remove-filter {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .clear-all-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .clear-all-btn:hover {
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+        }
+
+        .products-main {
+            flex: 1;
+        }
+
+        .listing-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            background: var(--dark-secondary);
+            border-radius: 10px;
+        }
+
+        .results-info {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .view-sort-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 8px;
+        }
+
+        .view-btn {
+            padding: 8px 12px;
+            background: var(--dark-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .view-btn.active,
+        .view-btn:hover {
+            background: var(--primary-orange);
+            border-color: var(--primary-orange);
+            color: white;
+        }
+
+        .sort-dropdown {
+            padding: 8px 15px;
+            background: var(--dark-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--dark-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.15);
+        }
+
+        .product-image-container {
+            position: relative;
+            height: 200px;
+            background: var(--dark-tertiary);
+            overflow: hidden;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .format-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 107, 0, 0.9);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .time-remaining {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(244, 67, 54, 0.9);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-title {
+            font-size: 14px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-title:hover {
+            color: var(--primary-orange);
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--primary-orange);
+            margin-bottom: 8px;
+        }
+
+        .bid-info {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-seller {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-cart {
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            color: white;
+        }
+
+        .btn-bid {
+            background: var(--dark-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 40px;
+            padding: 20px;
+        }
+
+        .page-btn {
+            padding: 10px 15px;
+            background: var(--dark-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background: var(--primary-orange);
+            border-color: var(--primary-orange);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Featured Sellers */
+        .sellers-section {
+            padding: 60px 40px;
+            background: var(--dark-secondary);
+        }
+
+        .sellers-scroll {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scroll-behavior: smooth;
+        }
+
+        .seller-card {
+            min-width: 320px;
+            background: var(--dark-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .seller-card:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-5px);
+        }
+
+        .seller-banner {
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            position: relative;
+        }
+
+        .seller-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--dark-secondary);
+            border: 4px solid var(--dark-bg);
+            position: absolute;
+            bottom: -35px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .seller-info {
+            padding: 45px 20px 20px;
+        }
+
+        .seller-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .seller-specialty {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .seller-stats {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .follow-btn {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            border: 2px solid var(--primary-orange);
+            border-radius: 20px;
+            color: var(--primary-orange);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .follow-btn:hover {
+            background: var(--primary-orange);
+            color: white;
+        }
+
+        .seller-products-preview {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .preview-product {
+            width: 60px;
+            height: 60px;
+            background: var(--dark-tertiary);
+            border-radius: 8px;
+        }
+
+        /* Selling Section */
+        .selling-section {
+            padding: 80px 40px;
+            background: var(--dark-bg);
+            text-align: center;
+        }
+
+        .selling-title {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .selling-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .benefit-card {
+            background: var(--dark-secondary);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .benefit-card:hover {
+            border-color: var(--primary-orange);
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .benefit-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .benefit-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-green);
+            font-weight: bold;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto 15px;
+        }
+
+        .step-text {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        /* Trust & Security */
+        .trust-section {
+            padding: 60px 40px;
+            background: var(--dark-secondary);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .trust-card {
+            background: var(--dark-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .trust-icon-large {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .trust-card-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .trust-card-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .partner-logos {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .partner-logo {
+            padding: 15px 30px;
+            background: var(--dark-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-secondary);
+            padding: 60px 40px 30px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-newsletter {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .newsletter-title {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto 20px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .newsletter-btn {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--primary-gold));
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .newsletter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-orange);
+            border-color: var(--primary-orange);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-orange);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .legal-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legal-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s;
+        }
+
+        .legal-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        .footer-selectors {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-select {
+            padding: 8px 15px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .header-main {
+                flex-wrap: wrap;
+                padding: 15px 20px;
+            }
+
+            .search-container {
+                order: 3;
+                width: 100%;
+                max-width: 100%;
+                margin-top: 15px;
+            }
+
+            .listing-container {
+                flex-direction: column;
+            }
+
+            .filters-sidebar {
+                width: 100%;
+            }
+
+            .filter-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .deals-grid,
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .selling-title {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-main {
+                padding: 10px 15px;
+            }
+
+            .main-nav {
+                display: none;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .deals-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <div class="header-top">
+        <div>
+            <a href="#">Hi! Sign in or register</a>
+            <a href="#">Daily Deals</a>
+            <a href="#">Help & Contact</a>
+        </div>
+        <div>
+            <a href="#">Ship to</a>
+            <a href="#">Sell</a>
+            <a href="#">Watchlist</a>
+        </div>
+    </div>
+
+    <header class="header-main">
+        <a href="#" class="logo" aria-label="PhoenixRisingAI Shop home">
+            <span class="logo-icon">
+                <!-- Custom PhoenixRisingAI logo mark: a rising phoenix -->
+                <svg viewBox="0 0 100 100" role="img" aria-label="PhoenixRisingAI phoenix logo" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#ffffff">
+                        <!-- Crest / head -->
+                        <path d="M50 8c-2.6 6.4-6.2 10.2-11 13 5.4 1 9 3.6 11 8 2-4.4 5.6-7 11-8-4.8-2.8-8.4-6.6-11-13z"/>
+                        <!-- Spread wings -->
+                        <path d="M50 33c-4.6 8.2-12 12-23 13 8 5.6 11.6 12.8 11 23.6 5.4-8 12-12 12-12s6.6 4 12 12c-.6-10.8 3-18 11-23.6-11-1-18.4-4.8-23-13-1.8 3.4-4.4 6-5.5 9-1.1-3-3.7-5.6-5.5-9z"/>
+                        <!-- Tail flame -->
+                        <path d="M50 40c-2.8 7.4-2.8 14.6 0 22 3.6 8.2 3.6 16.4 0 25.6 3.6-3.6 6.4-9 7.2-16.4 2.8 5.4 2.8 11 1 16.4 5.4-7.4 7.2-16.4 3.6-27.4-2.8-8.2-8.2-12.8-11.8-20.2z"/>
+                    </g>
+                </svg>
+            </span>
+            PhoenixRisingAI Shop
+        </a>
+
+        <nav class="main-nav">
+            <a href="#">Home</a>
+            <a href="#">Shop</a>
+            <a href="#">Categories</a>
+            <a href="#">Deals</a>
+            <a href="#">Sell</a>
+            <a href="#">Help</a>
+        </nav>
+
+        <div class="search-container">
+            <select class="search-select">
+                <option>All Categories</option>
+                <option>Electronics</option>
+                <option>Fashion</option>
+                <option>Motors</option>
+                <option>Collectibles</option>
+            </select>
+            <input type="text" class="search-input" placeholder="Search for anything...">
+            <button class="search-btn">🔍 Search</button>
+        </div>
+
+        <div class="user-actions">
+            <div class="user-action-item">
+                <span class="action-icon">👤</span>
+                <span class="action-text">My Account</span>
+            </div>
+            <div class="user-action-item">
+                <span class="action-icon">💬</span>
+                <span class="action-text">Messages</span>
+            </div>
+            <div class="user-action-item">
+                <span class="action-icon">🛒</span>
+                <span class="action-text">Cart</span>
+                <span class="cart-badge">3</span>
+            </div>
+            <div class="user-action-item">
+                <span class="action-icon">❤️</span>
+                <span class="action-text">Watchlist</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secondary Navigation -->
+    <nav class="secondary-nav">
+        <a href="#">Electronics</a>
+        <a href="#">Fashion</a>
+        <a href="#">Motors</a>
+        <a href="#">Collectibles</a>
+        <a href="#">Sports & Outdoors</a>
+        <a href="#">Health & Beauty</a>
+        <a href="#">Industrial Equipment</a>
+        <a href="#">Home & Garden</a>
+        <a href="#">Deals & Coupons</a>
+        <a href="#">Brand Outlet</a>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h1 class="hero-title">Unleash Your Shopping Potential</h1>
+            <p class="hero-subtitle">Discover millions of products at unbeatable prices with PhoenixRisingAI's revolutionary marketplace</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('deals')">Shop Now</button>
+                <button class="btn-secondary" onclick="scrollToSection('selling')">Start Selling</button>
+            </div>
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="trust-badge-icon">✓</span>
+                    <span>Buyer Protection</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="trust-badge-icon">✓</span>
+                    <span>Fast Shipping</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="trust-badge-icon">✓</span>
+                    <span>Authentic Products</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="trust-badge-icon">✓</span>
+                    <span>Secure Payments</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Deals Section -->
+    <section id="deals" class="deals-section">
+        <div class="section-header">
+            <h2 class="section-title">⚡ Daily Deals - Flash Sales</h2>
+            <div class="countdown-timer">
+                <span class="countdown-label">Deal ends in:</span>
+                <div class="countdown-time" id="countdown">
+                    <span id="hours">05</span>:<span id="minutes">23</span>:<span id="seconds">47</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="deals-grid">
+            <div class="deal-card">
+                <div class="deal-image-container">
+                    <img src="https://via.placeholder.com/400x300/2a2a2a/ff6b00?text=Premium+Headphones" alt="Product" class="deal-image">
+                    <span class="discount-badge">-45%</span>
+                    <span class="flash-sale-badge">FLASH SALE</span>
+                    <button class="watch-button">❤️</button>
+                </div>
+                <div class="deal-info">
+                    <h3 class="deal-title">Premium Wireless Noise-Cancelling Headphones with Hi-Fi Audio Quality</h3>
+                    <div class="deal-pricing">
+                        <span class="original-price">$299.99</span>
+                        <span class="sale-price">$164.99</span>
+                    </div>
+                    <div class="seller-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(2,847 reviews)</span>
+                    </div>
+                    <div class="deal-footer">
+                        <span class="shipping-info">✈️ Free shipping</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image-container">
+                    <img src="https://via.placeholder.com/400x300/2a2a2a/ff6b00?text=Smart+Watch" alt="Product" class="deal-image">
+                    <span class="discount-badge">-35%</span>
+                    <button class="watch-button">❤️</button>
+                </div>
+                <div class="deal-info">
+                    <h3 class="deal-title">Smart Watch Pro Series - Health Monitoring & GPS Tracking</h3>
+                    <div class="deal-pricing">
+                        <span class="original-price">$449.99</span>
+                        <span class="sale-price">$292.49</span>
+                    </div>
+                    <div class="seller-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span>(1,523 reviews)</span>
+                    </div>
+                    <div class="deal-footer">
+                        <span class="shipping-info">✈️ Free shipping</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image-container">
+                    <img src="https://via.placeholder.com/400x300/2a2a2a/ff6b00?text=Gaming+Laptop" alt="Product" class="deal-image">
+                    <span class="discount-badge">-30%</span>
+                    <button class="watch-button">❤️</button>
+                </div>
+                <div class="deal-info">
+                    <h3 class="deal-title">Gaming Laptop RTX 4070 - 16GB RAM, 1TB SSD, 165Hz Display</h3>
+                    <div class="deal-pricing">
+                        <span class="original-price">$1,899.99</span>
+                        <span class="sale-price">$1,329.99</span>
+                    </div>
+                    <div class="seller-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(892 reviews)</span>
+                    </div>
+                    <div class="deal-footer">
+                        <span class="shipping-info">✈️ Free shipping</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image-container">
+                    <img src="https://via.placeholder.com/400x300/2a2a2a/ff6b00?text=Camera+Lens" alt="Product" class="deal-image">
+                    <span class="discount-badge">-40%</span>
+                    <span class="flash-sale-badge">FLASH SALE</span>
+                    <button class="watch-button">❤️</button>
+                </div>
+                <div class="deal-info">
+                    <h3 class="deal-title">Professional Camera Lens 24-70mm f/2.8 - Full Frame Compatible</h3>
+                    <div class="deal-pricing">
+                        <span class="original-price">$1,299.99</span>
+                        <span class="sale-price">$779.99</span>
+                    </div>
+                    <div class="seller-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(456 reviews)</span>
+                    </div>
+                    <div class="deal-footer">
+                        <span class="shipping-info">✈️ Free shipping</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image-container">
+                    <img src="https://via.placeholder.com/400x300/2a2a2a/ff6b00?text=Drone" alt="Product" class="deal-image">
+                    <span class="discount-badge">-38%</span>
+                    <button class="watch-button">❤️</button>
+                </div>
+                <div class="deal-info">
+                    <h3 class="deal-title">4K Drone with GPS & Obstacle Avoidance - 45min Flight Time</h3>
+                    <div class="deal-pricing">
+                        <span class="original-price">$999.99</span>
+                        <span class="sale-price">$619.99</span>
+                    </div>
+                    <div class="seller-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span>(1,234 reviews)</span>
+                    </div>
+                    <div class="deal-footer">
+                        <span class="shipping-info">✈️ Free shipping</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image-container">
+                    <img src="https://via.placeholder.com/400x300/2a2a2a/ff6b00?text=Speaker" alt="Product" class="deal-image">
+                    <span class="discount-badge">-50%</span>
+                    <span class="flash-sale-badge">FLASH SALE</span>
+                    <button class="watch-button">❤️</button>
+                </div>
+                <div class="deal-info">
+                    <h3 class="deal-title">Portable Bluetooth Speaker 360° Sound - Waterproof IPX7</h3>
+                    <div class="deal-pricing">
+                        <span class="original-price">$199.99</span>
+                        <span class="sale-price">$99.99</span>
+                    </div>
+                    <div class="seller-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(3,567 reviews)</span>
+                    </div>
+                    <div class="deal-footer">
+                        <span class="shipping-info">✈️ Free shipping</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image-container">
+                    <img src="https://via.placeholder.com/400x300/2a2a2a/ff6b00?text=Tablet" alt="Product" class="deal-image">
+                    <span class="discount-badge">-28%</span>
+                    <button class="watch-button">❤️</button>
+                </div>
+                <div class="deal-info">
+                    <h3 class="deal-title">Tablet Pro 12.9" - M2 Chip, 256GB, Liquid Retina XDR Display</h3>
+                    <div class="deal-pricing">
+                        <span class="original-price">$1,199.99</span>
+                        <span class="sale-price">$863.99</span>
+                    </div>
+                    <div class="seller-rating">
+                        <span class="stars">★★★★★</span>
+                        <span>(2,156 reviews)</span>
+                    </div>
+                    <div class="deal-footer">
+                        <span class="shipping-info">✈️ Free shipping</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <div class="deal-image-container">
+                    <img src="https://via.placeholder.com/400x300/2a2a2a/ff6b00?text=Keyboard" alt="Product" class="deal-image">
+                    <span class="discount-badge">-33%</span>
+                    <button class="watch-button">❤️</button>
+                </div>
+                <div class="deal-info">
+                    <h3 class="deal-title">Mechanical Gaming Keyboard RGB - Cherry MX Switches, Aluminum Frame</h3>
+                    <div class="deal-pricing">
+                        <span class="original-price">$179.99</span>
+                        <span class="sale-price">$119.99</span>
+                    </div>
+                    <div class="seller-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span>(987 reviews)</span>
+                    </div>
+                    <div class="deal-footer">
+                        <span class="shipping-info">✈️ Free shipping</span>
+                        <button class="add-to-cart-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="section-header">
+            <h2 class="section-title">🛍️ Browse by Category</h2>
+        </div>
+
+        <div class="categories-grid">
+            <div class="category-card">
+                <div class="category-icon">📱</div>
+                <h3 class="category-name">Electronics</h3>
+                <p class="category-count">2.5M+ items</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">👗</div>
+                <h3 class="category-name">Fashion</h3>
+                <p class="category-count">8M+ items</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🚗</div>
+                <h3 class="category-name">Motors</h3>
+                <p class="category-count">150K+ items</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🏠</div>
+                <h3 class="category-name">Home & Garden</h3>
+                <p class="category-count">5M+ items</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🎨</div>
+                <h3 class="category-name">Collectibles</h3>
+                <p class="category-count">3M+ items</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">⚽</div>
+                <h3 class="category-name">Sports & Outdoors</h3>
+                <p class="category-count">2M+ items</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💄</div>
+                <h3 class="category-name">Health & Beauty</h3>
+                <p class="category-count">1.5M+ items</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🔧</div>
+                <h3 class="category-name">Industrial</h3>
+                <p class="category-count">800K+ items</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">💰</div>
+                <h3 class="category-name">Deals</h3>
+                <p class="category-count">500K+ items</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Listing Section -->
+    <section class="product-listing-section">
+        <div class="section-header">
+            <h2 class="section-title">🔥 Trending Now</h2>
+        </div>
+
+        <div class="listing-container">
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <div class="filter-panel">
+                    <h3 class="filter-title">Filters</h3>
+
+                    <div class="active-filters">
+                        <span class="filter-tag">
+                            Electronics
+                            <span class="remove-filter">×</span>
+                        </span>
+                        <span class="filter-tag">
+                            $100-$500
+                            <span class="remove-filter">×</span>
+                        </span>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">Category</div>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox" checked>
+                            <span class="filter-label">Electronics (2.5M)</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">Computers & Tablets</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">Phones & Accessories</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">Cameras & Photo</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">Price Range</div>
+                        <input type="range" class="price-range-slider" min="0" max="10000" value="500">
+                        <div class="price-inputs">
+                            <input type="number" class="price-input" placeholder="Min $" value="100">
+                            <input type="number" class="price-input" placeholder="Max $" value="500">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">Condition</div>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">New</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">Like New</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox" checked>
+                            <span class="filter-label">Very Good</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">Good</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">Buying Format</div>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox" checked>
+                            <span class="filter-label">Buy It Now</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">Auction</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">Best Offer</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-group-title">Shipping</div>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox" checked>
+                            <span class="filter-label">Free Shipping</span>
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-checkbox">
+                            <span class="filter-label">Expedited Available</span>
+                        </label>
+                    </div>
+
+                    <button class="clear-all-btn">Clear All Filters</button>
+                </div>
+            </aside>
+
+            <!-- Main Product Grid -->
+            <div class="products-main">
+                <div class="listing-toolbar">
+                    <div class="results-info">
+                        Showing <strong>1-24</strong> of <strong>12,345</strong> results
+                    </div>
+                    <div class="view-sort-controls">
+                        <div class="view-toggle">
+                            <button class="view-btn active">⊞ Grid</button>
+                            <button class="view-btn">☰ List</button>
+                            <button class="view-btn">▦ Gallery</button>
+                        </div>
+                        <select class="sort-dropdown">
+                            <option>Best Match</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Newly Listed</option>
+                            <option>Ending Soonest</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x200/2a2a2a/ff6b00?text=Smartphone" alt="Product" class="product-image">
+                            <span class="format-badge">Buy It Now</span>
+                            <button class="watch-button">❤️</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Latest Smartphone 128GB - 5G Enabled, Triple Camera System, All-Day Battery</h3>
+                            <div class="product-price">$799.99</div>
+                            <div class="product-meta">
+                                <span class="location">📍 New York, NY</span>
+                                <span>🚚 Free Shipping</span>
+                            </div>
+                            <div class="product-seller">
+                                ⭐ TechWorld Store | 98.5% positive feedback
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn btn-cart">Add to Cart</button>
+                                <button class="action-btn btn-bid">Make Offer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x200/2a2a2a/ff6b00?text=Laptop" alt="Product" class="product-image">
+                            <span class="format-badge">Auction</span>
+                            <span class="time-remaining">⏰ 2h 34m left</span>
+                            <button class="watch-button">❤️</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Business Laptop i7 Processor 16GB RAM 512GB SSD - Excellent Condition</h3>
+                            <div class="product-price">$456.00</div>
+                            <div class="bid-info">23 bids · Starting at $350.00</div>
+                            <div class="product-meta">
+                                <span class="location">📍 Los Angeles, CA</span>
+                                <span>$12.95 shipping</span>
+                            </div>
+                            <div class="product-seller">
+                                ⭐ PremiumTech Auctions | 99.2% positive feedback
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn btn-bid">Place Bid</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x200/2a2a2a/ff6b00?text=Headphones" alt="Product" class="product-image">
+                            <span class="format-badge">Buy It Now</span>
+                            <button class="watch-button">❤️</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Wireless Earbuds Pro Active Noise Cancellation - Spatial Audio Support</h3>
+                            <div class="product-price">$189.99</div>
+                            <div class="product-meta">
+                                <span class="location">📍 Chicago, IL</span>
+                                <span>🚚 Free Shipping</span>
+                            </div>
+                            <div class="product-seller">
+                                ⭐ AudioElite | 97.8% positive feedback
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn btn-cart">Add to Cart</button>
+                                <button class="action-btn btn-bid">Make Offer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x200/2a2a2a/ff6b00?text=Monitor" alt="Product" class="product-image">
+                            <span class="format-badge">Best Offer</span>
+                            <button class="watch-button">❤️</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">27" 4K Monitor IPS Panel USB-C HDR400 Professional Grade Display</h3>
+                            <div class="product-price">$449.00</div>
+                            <div class="product-meta">
+                                <span class="location">📍 Houston, TX</span>
+                                <span>🚚 Free Shipping</span>
+                            </div>
+                            <div class="product-seller">
+                                ⭐ MonitorPro Direct | 96.5% positive feedback
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn btn-cart">Add to Cart</button>
+                                <button class="action-btn btn-bid">Make Offer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x200/2a2a2a/ff6b00?text=Console" alt="Product" class="product-image">
+                            <span class="format-badge">Buy It Now</span>
+                            <button class="watch-button">❤️</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Gaming Console Bundle with 2 Controllers + 3 Games Included - Brand New</h3>
+                            <div class="product-price">$549.99</div>
+                            <div class="product-meta">
+                                <span class="location">📍 Miami, FL</span>
+                                <span>🚚 Free Shipping</span>
+                            </div>
+                            <div class="product-seller">
+                                ⭐ GameZone Official | 99.9% positive feedback
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn btn-cart">Add to Cart</button>
+                                <button class="action-btn btn-bid">Make Offer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x200/2a2a2a/ff6b00?text=Tablet" alt="Product" class="product-image">
+                            <span class="format-badge">Auction</span>
+                            <span class="time-remaining">⏰ 5h 12m left</span>
+                            <button class="watch-button">❤️</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Android Tablet 11" 256GB WiFi + Cellular - Like New Condition</h3>
+                            <div class="product-price">$287.50</div>
+                            <div class="bid-info">18 bids · Starting at $150.00</div>
+                            <div class="product-meta">
+                                <span class="location">📍 Seattle, WA</span>
+                                <span>$9.95 shipping</span>
+                            </div>
+                            <div class="product-seller">
+                                ⭐ TabletTreasures | 97.2% positive feedback
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn btn-bid">Place Bid</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x200/2a2a2a/ff6b00?text=Speaker" alt="Product" class="product-image">
+                            <span class="format-badge">Buy It Now</span>
+                            <button class="watch-button">❤️</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Smart Home Speaker Voice Assistant Built-in Multi-Room Audio System</h3>
+                            <div class="product-price">$129.99</div>
+                            <div class="product-meta">
+                                <span class="location">📍 Boston, MA</span>
+                                <span>🚚 Free Shipping</span>
+                            </div>
+                            <div class="product-seller">
+                                ⭐ SmartHome Hub | 98.1% positive feedback
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn btn-cart">Add to Cart</button>
+                                <button class="action-btn btn-bid">Make Offer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <div class="product-image-container">
+                            <img src="https://via.placeholder.com/300x200/2a2a2a/ff6b00?text=Camera" alt="Product" class="product-image">
+                            <span class="format-badge">Best Offer</span>
+                            <button class="watch-button">❤️</button>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Mirrorless Camera Body Only 45MP Full-Frame Sensor 8K Video Recording</h3>
+                            <div class="product-price">$2,199.00</div>
+                            <div class="product-meta">
+                                <span class="location">📍 Denver, CO</span>
+                                <span>🚚 Free Shipping</span>
+                            </div>
+                            <div class="product-seller">
+                                ⭐ ProPhoto Gear | 99.5% positive feedback
+                            </div>
+                            <div class="product-actions">
+                                <button class="action-btn btn-cart">Add to Cart</button>
+                                <button class="action-btn btn-bid">Make Offer</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <button class="page-btn" disabled>← Previous</button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <span style="color: var(--text-secondary);">...</span>
+                    <button class="page-btn">100</button>
+                    <button class="page-btn">Next →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Sellers Section -->
+    <section class="sellers-section">
+        <div class="section-header">
+            <h2 class="section-title">⭐ Featured Sellers & Stores</h2>
+        </div>
+
+        <div class="sellers-scroll">
+            <div class="seller-card">
+                <div class="seller-banner"></div>
+                <div class="seller-avatar">🏆</div>
+                <div class="seller-info">
+                    <h3 class="seller-name">TechWorld Store</h3>
+                    <p class="seller-specialty">Premium Electronics & Gadgets</p>
+                    <div class="seller-stats">
+                        <span class="stat-item">⭐ 4.9 (12.5K reviews)</span>
+                        <span class="stat-item">📦 2,340 items</span>
+                    </div>
+                    <div class="seller-stats">
+                        <span class="stat-item">✅ 98% response rate</span>
+                        <span class="stat-item">🕐 < 24hrs avg response</span>
+                    </div>
+                    <button class="follow-btn">Follow Store</button>
+                    <div class="seller-products-preview">
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seller-card">
+                <div class="seller-banner"></div>
+                <div class="seller-avatar">💎</div>
+                <div class="seller-info">
+                    <h3 class="seller-name">Luxury Finds Boutique</h3>
+                    <p class="seller-specialty">Designer Fashion & Accessories</p>
+                    <div class="seller-stats">
+                        <span class="stat-item">⭐ 4.8 (8.2K reviews)</span>
+                        <span class="stat-item">📦 1,876 items</span>
+                    </div>
+                    <div class="seller-stats">
+                        <span class="stat-item">✅ 96% response rate</span>
+                        <span class="stat-item">🕐 < 12hrs avg response</span>
+                    </div>
+                    <button class="follow-btn">Follow Store</button>
+                    <div class="seller-products-preview">
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seller-card">
+                <div class="seller-banner"></div>
+                <div class="seller-avatar">🎮</div>
+                <div class="seller-info">
+                    <h3 class="seller-name">GameZone Official</h3>
+                    <p class="seller-specialty">Gaming Consoles & Accessories</p>
+                    <div class="seller-stats">
+                        <span class="stat-item">⭐ 5.0 (25.8K reviews)</span>
+                        <span class="stat-item">📦 4,521 items</span>
+                    </div>
+                    <div class="seller-stats">
+                        <span class="stat-item">✅ 99% response rate</span>
+                        <span class="stat-item">🕐 < 6hrs avg response</span>
+                    </div>
+                    <button class="follow-btn">Follow Store</button>
+                    <div class="seller-products-preview">
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seller-card">
+                <div class="seller-banner"></div>
+                <div class="seller-avatar">📸</div>
+                <div class="seller-info">
+                    <h3 class="seller-name">ProPhoto Gear</h3>
+                    <p class="seller-specialty">Professional Photography Equipment</p>
+                    <div class="seller-stats">
+                        <span class="stat-item">⭐ 4.9 (6.3K reviews)</span>
+                        <span class="stat-item">📦 987 items</span>
+                    </div>
+                    <div class="seller-stats">
+                        <span class="stat-item">✅ 97% response rate</span>
+                        <span class="stat-item">🕐 < 18hrs avg response</span>
+                    </div>
+                    <button class="follow-btn">Follow Store</button>
+                    <div class="seller-products-preview">
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seller-card">
+                <div class="seller-banner"></div>
+                <div class="seller-avatar">🔧</div>
+                <div class="seller-info">
+                    <h3 class="seller-name">AutoParts Plus</h3>
+                    <p class="seller-specialty">Automotive Parts & Accessories</p>
+                    <div class="seller-stats">
+                        <span class="stat-item">⭐ 4.7 (15.2K reviews)</span>
+                        <span class="stat-item">📦 8,654 items</span>
+                    </div>
+                    <div class="seller-stats">
+                        <span class="stat-item">✅ 94% response rate</span>
+                        <span class="stat-item">🕐 < 24hrs avg response</span>
+                    </div>
+                    <button class="follow-btn">Follow Store</button>
+                    <div class="seller-products-preview">
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                        <div class="preview-product"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selling Section -->
+    <section id="selling" class="selling-section">
+        <h2 class="selling-title">Start Selling on PhoenixRisingAI Shop</h2>
+        <p class="selling-subtitle">Join millions of successful sellers and reach customers worldwide</p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🌍</div>
+                <h3 class="benefit-title">Massive Global Reach</h3>
+                <ul class="benefit-list">
+                    <li>Access to 180M+ buyers worldwide</li>
+                    <li>Global marketplace in 190 countries</li>
+                    <li>Mobile-optimized listings</li>
+                    <li>Multi-language support available</li>
+                </ul>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3 class="benefit-title">Low Competitive Fees</h3>
+                <ul class="benefit-list">
+                    <li>No listing fees for first 250 items/month</li>
+                    <li>Competitive commission rates starting at 10%</li>
+                    <li>Volume discounts for high-volume sellers</li>
+                    <li>Transparent pricing with no hidden fees</li>
+                </ul>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🛡️</div>
+                <h3 class="benefit-title">Seller Protection Program</h3>
+                <ul class="benefit-list">
+                    <li>Advanced fraud prevention tools</li>
+                    <li>Payment protection guarantee</li>
+                    <li>Dedicated dispute resolution support</li>
+                    <li>Seller performance analytics dashboard</li>
+                </ul>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🤖</div>
+                <h3 class="benefit-title">AI-Powered Tools</h3>
+                <ul class="benefit-list">
+                    <li>Smart pricing suggestions based on market data</li>
+                    <li>Bulk listing management system</li>
+                    <li>Automated inventory tracking</li>
+                    <li>Marketing optimization recommendations</li>
+                </ul>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">⭐</div>
+                <h3 class="benefit-title">Trusted Platform</h3>
+                <ul class="benefit-list">
+                    <li>25+ years of marketplace excellence</li>
+                    <li>Secure payment processing (PCI compliant)</li>
+                    <li>24/7 customer support available</li>
+                    <li>BBB Accredited Business rating</li>
+                </ul>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <h3 class="benefit-title">Flexible Selling Options</h3>
+                <ul class="benefit-list">
+                    <li>Auction format for competitive bidding</li>
+                    <li>Fixed price "Buy It Now" option</li>
+                    <li>Best offer negotiation feature</li>
+                    <li>Local pickup availability</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <p class="step-text">Create Your Account</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <p class="step-text">Set Up Your Store Profile</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <p class="step-text">List Your First Item</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <p class="step-text">Start Selling & Earning!</p>
+            </div>
+        </div>
+
+        <button class="btn-primary" style="font-size: 18px; padding: 18px 50px;">Create Seller Account - It's FREE!</button>
+    </section>
+
+    <!-- Trust & Security Section -->
+    <section class="trust-section">
+        <div class="section-header" style="justify-content: center;">
+            <h2 class="section-title">🔒 Trust & Security Assurance</h2>
+        </div>
+
+        <div class="trust-grid">
+            <div class="trust-card">
+                <div class="trust-icon-large">💵</div>
+                <h3 class="trust-card-title">Money Back Guarantee</h3>
+                <p class="trust-card-text">Full refund if item doesn't match description. Easy return process with coverage up to $20,000 per transaction.</p>
+            </div>
+
+            <div class="trust-card">
+                <div class="trust-icon-large">🛡️</div>
+                <h3 class="trust-card-title">Buyer Protection Program</h3>
+                <p class="trust-card-text">Complete coverage for eligible purchases with fast resolution process and 24/7 support at no extra cost.</p>
+            </div>
+
+            <div class="trust-card">
+                <div class="trust-icon-large">🔐</div>
+                <h3 class="trust-card-title">Advanced Security</h3>
+                <p class="trust-card-text">SSL encryption, verified payment processors, two-factor authentication, and GDPR/CCPA compliance.</p>
+            </div>
+
+            <div class="trust-card">
+                <div class="trust-icon-large">💬</div>
+                <h3 class="trust-card-title">24/7 Customer Support</h3>
+                <p class="trust-card-text">Help center, live chat, phone support, and active community forums ready to assist you anytime.</p>
+            </div>
+        </div>
+
+        <div class="partner-logos">
+            <div class="partner-logo">🔒 SSL Secured</div>
+            <div class="partner-logo">✅ BBB Accredited</div>
+            <div class="partner-logo">💳 Visa Verified</div>
+            <div class="partner-logo">💳 MasterCard SecureCode</div>
+            <div class="partner-logo">🅿️ PayPal Partner</div>
+            <div class="partner-logo">🔒 Norton Secured</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-newsletter">
+            <h3 class="newsletter-title">Get Exclusive Deals & Updates</h3>
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address..." required>
+                <button type="submit" class="newsletter-btn">Subscribe Now</button>
+            </form>
+            <div class="social-icons">
+                <div class="social-icon">📘</div>
+                <div class="social-icon">🐦</div>
+                <div class="social-icon">📸</div>
+                <div class="social-icon">▶️</div>
+                <div class="social-icon">💼</div>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <div class="footer-column">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#">Browse Categories</a></li>
+                    <li><a href="#">Daily Deals</a></li>
+                    <li><a href="#">Brand Outlet</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Coupons</a></li>
+                    <li><a href="#">PhoenixRisingAI Stores</a></li>
+                    <li><a href="#">Refurbished Items</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Sell</h3>
+                <ul>
+                    <li><a href="#">Start Selling</a></li>
+                    <li><a href="#">Learn to Sell</a></li>
+                    <li><a href="#">Business Sellers</a></li>
+                    <li><a href="#">Affiliates</a></li>
+                    <li><a href="#">Developers</a></li>
+                    <li><a href="#">Seller Center</a></li>
+                    <li><a href="#">Seller Standards</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Stay Connected</h3>
+                <ul>
+                    <li><a href="#">PhoenixRisingAI Community</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Newsroom</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Investors</a></li>
+                    <li><a href="#">Philanthropy</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Help & Contact</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Resolution Center</a></li>
+                    <li><a href="#">Safety Center</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="#">Shipping & Delivery</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Report Infringing Item</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>About PhoenixRisingAI</h3>
+                <ul>
+                    <li><a href="#">Company Information</a></li>
+                    <li><a href="#">Our Mission</a></li>
+                    <li><a href="#">Annual Reports</a></li>
+                    <li><a href="#">Press Releases</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Innovation Lab</a></li>
+                    <li><a href="#">Partner Network</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="copyright">
+                © 2024 PhoenixRisingAI Shop. All rights reserved.
+            </div>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">User Agreement</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Cookies</a>
+                <a href="#">Accessibility</a>
+            </div>
+            <div class="footer-selectors">
+                <select class="footer-select">
+                    <option>English</option>
+                    <option>Español</option>
+                    <option>Français</option>
+                    <option>Deutsch</option>
+                </select>
+                <select class="footer-select">
+                    <option>USD ($)</option>
+                    <option>EUR (€)</option>
+                    <option>GBP (£)</option>
+                    <option>CAD (C$)</option>
+                </select>
+                <select class="footer-select">
+                    <option>United States</option>
+                    <option>Canada</option>
+                    <option>United Kingdom</option>
+                    <option>Australia</option>
+                </select>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer Functionality
+        function updateCountdown() {
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            let hours = parseInt(hoursEl.textContent);
+            let minutes = parseInt(minutesEl.textContent);
+            let seconds = parseInt(secondsEl.textContent);
+
+            seconds--;
+
+            if (seconds < 0) {
+                seconds = 59;
+                minutes--;
+            }
+
+            if (minutes < 0) {
+                minutes = 59;
+                hours--;
+            }
+
+            if (hours < 0) {
+                hours = 23;
+                minutes = 59;
+                seconds = 59;
+            }
+
+            hoursEl.textContent = hours.toString().padStart(2, '0');
+            minutesEl.textContent = minutes.toString().padStart(2, '0');
+            secondsEl.textContent = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+
+        // Smooth Scroll Function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Watch Button Toggle
+        document.querySelectorAll('.watch-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                this.style.color = this.style.color === 'red' ? '' : 'red';
+                this.innerHTML = this.innerHTML === '❤️' ? '❤️' : '🤍';
+            });
+        });
+
+        // View Toggle Buttons
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Add hover effects for product cards
+        document.querySelectorAll('.product-card, .deal-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.cursor = 'pointer';
+            });
+        });
+
+        // Search functionality simulation
+        document.querySelector('.search-btn').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-input').value;
+            if (searchTerm.trim()) {
+                alert(`Searching for: ${searchTerm}\n\nThis would navigate to search results page.`);
+            } else {
+                alert('Please enter a search term');
+            }
+        });
+
+        // Newsletter subscription
+        document.querySelector('.newsletter-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            const emailInput = document.querySelector('.newsletter-input');
+            if (emailInput.value && emailInput.value.includes('@')) {
+                alert(`Thank you for subscribing with: ${emailInput.value}`);
+                emailInput.value = '';
+            } else {
+                alert('Please enter a valid email address');
+            }
+        });
+
+        // Follow button functionality
+        document.querySelectorAll('.follow-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent === 'Follow Store') {
+                    this.textContent = 'Following ✓';
+                    this.style.background = 'var(--primary-orange)';
+                    this.style.color = 'white';
+                } else {
+                    this.textContent = 'Follow Store';
+                    this.style.background = 'transparent';
+                    this.style.color = 'var(--primary-orange)';
+                }
+            });
+        });
+
+        // Add to cart button animation
+        document.querySelectorAll('.add-to-cart-btn, .btn-cart').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const originalText = this.textContent;
+                this.textContent = 'Added! ✓';
+                this.style.background = 'var(--success-green)';
+
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = '';
+                }, 1500);
+
+                // Update cart badge
+                const badge = document.querySelector('.cart-badge');
+                if (badge) {
+                    badge.textContent = parseInt(badge.textContent) + 1;
+                    badge.style.transform = 'scale(1.3)';
+                    setTimeout(() => {
+                        badge.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            });
+        });
+
+        // Filter checkbox interactions
+        document.querySelectorAll('.filter-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                console.log('Filter changed:', this.nextElementSibling.textContent, this.checked);
+            });
+        });
+
+        // Price range slider update
+        const priceSlider = document.querySelector('.price-range-slider');
+        if (priceSlider) {
+            priceSlider.addEventListener('input', function() {
+                console.log('Price range updated:', this.value);
+            });
+        }
+
+        // Category card click effect
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const categoryName = this.querySelector('.category-name').textContent;
+                alert(`Browsing category: ${categoryName}\n\nThis would show all ${this.querySelector('.category-count').textContent} items.`);
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
